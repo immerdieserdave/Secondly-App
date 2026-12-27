@@ -164,7 +164,7 @@ let chats={
 'Vintage Herz':[{me:false,t:'Danke für deine Bestellung! Geht morgen raus 📦'}],
 };
 const navItems=[['home','🏠','Start'],['discover','🔍','Entdecken'],['sell','＋','Verkaufen'],['groups','👥','Gruppen'],['profile','👤','Profil']];
-const pillItems=[['home','🏠 Feed'],['discover','🔍 Suche'],['groups','👥 Gruppen'],['events','🎉 Events'],['shops','🌼 Shops'],['messages','💬 Nachrichten'],['sell','📸 Verkaufen'],['profile','👤 Profil']];
+const pillItems=[['home','🏠 Feed'],['discover','🔍 Suche'],['groups','👥 Gruppen'],['events','🎉 Events'],['shops','🌼 Shops'],['services','🧺 Services'],['messages','💬 Nachrichten'],['sell','📸 Verkaufen'],['profile','👤 Profil']];
 
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
 function go(v){view=v;location.hash=v;render();window.scrollTo({top:0})}
@@ -185,7 +185,8 @@ ${sectionHead('🌼 Kleine Brands entdecken','Alle Shops →',"go('shops')")}
 <div class="listcard" style="margin-top:16px"><div class="row"><div style="font-size:34px">🌼</div><div style="flex:1"><b>Secondly Plus</b><div class="meta">Mini-Abo 2,99 €/Monat, freiwillig — spart die Kaufgebühr.</div></div><button class="btn mustard small" onclick="go('profile')">Ansehen</button></div></div>
 ${sectionHead('👥 Deine Gruppen','Alle Gruppen →',"go('groups')")}
 <div class="list">${groups.slice(0,2).map(groupCard).join('')}</div>
-<div class="banner" style="background:linear-gradient(120deg,var(--orange),var(--mustard))"><h3>📸 Schrank voll?</h3><p>Foto machen, Preis drauf, in 1 Minute regional eingestellt. So einfach geht Verkaufen.</p><button class="btn brown" onclick="go('sell')">Jetzt verkaufen</button></div>`}
+<div class="banner" style="background:linear-gradient(120deg,var(--orange),var(--mustard))"><h3>📸 Schrank voll?</h3><p>Foto machen, Preis drauf, in 1 Minute regional eingestellt. So einfach geht Verkaufen.</p><button class="btn brown" onclick="go('sell')">Jetzt verkaufen</button></div>
+<div class="banner" style="background:linear-gradient(120deg,var(--brown),var(--orange))"><h3>🧺 Keine Lust auf Verkaufen?</h3><p><b>Kleiderschrank-Service:</b> Sachen regional abgeben, wir fotografieren, texten und verkaufen für dich. Du bekommst 65 % vom Verkaufspreis.</p><button class="btn mustard" onclick="go('services')">Service ansehen 🌼</button></div>`}
 
 function filtered(){return items.filter(i=>(filters.cat==='Alle'||i.cat===filters.cat)&&(filters.size==='Alle'||i.size===filters.size)&&i.p<=filters.max&&i.km<=filters.radius&&(!filters.pickup||i.pickup)&&(!filters.q||(i.t+' '+i.cat+' '+i.place).toLowerCase().includes(filters.q.toLowerCase())))}
 function vDiscover(){const list=filtered();const sizes=['Alle',...new Set(items.map(i=>i.size))];return `
@@ -276,6 +277,47 @@ ${sectionHead('👕 Unsere Kleiderstange','＋ Verkaufen',"go('sell')")}
 <div class="review"><span class="stars">★★★★★</span> <b>Sophie</b> · vor 2 Wochen<br>„Ehrliche Zustandsangabe, fairer Preis. So macht Secondhand Spaß.“</div>
 <div class="protect">🛡️ <b>Verifiziertes Profil</b> · Mitglied seit 2026 · Antwortet meist innerhalb von 1 Stunde</div>`}
 
+function vServices(){return `
+<section class="hero"><div class="kicker">🧺 Secondly Services · regional</div><h1>Kleiderschrank-<br>Service 🌼</h1>
+<p class="sub">Schrank voll, aber keine Lust auf Fotos, Texte und Nachrichten? <b>Gib deine Sachen bei uns ab — wir machen den Rest.</b> Fotografieren, ehrlich beschreiben, fair bepreisen, verkaufen, verpacken, versenden.</p>
+<p class="sub">📍 <b>Regional in Bayreuth & Umgebung:</b> persönliche Übergabe, kein Versand-Stress für dich.</p>
+<button class="btn block" onclick="serviceRequest()">🧺 Unverbindlich anfragen</button></section>
+<h2>So einfach geht's</h2>
+<div class="list">
+<div class="listcard"><div class="row"><div class="avatar" style="background:var(--orange)">1</div><div><h3>🧺 Abgeben</h3><div class="meta">Kurzer Termin, wir schauen gemeinsam durch. Jedes Teil kommt mit Foto auf eine Liste — beide Seiten wissen genau, was da ist. Was sich ehrlich nicht verkaufen lässt, nimmst du direkt wieder mit.</div></div></div></div>
+<div class="listcard"><div class="row"><div class="avatar" style="background:var(--mustard);color:var(--brown)">2</div><div><h3>📸 Wir machen den Rest</h3><div class="meta">Fotos auf Secondly-Creme, ehrliche Texte mit Maßen und Mängeln, Preis aus Erfahrung (489 Teile Stange, 176 Verkäufe). Einstellen, Nachrichten beantworten, verpacken, versenden — du musst nichts tun.</div></div></div></div>
+<div class="listcard"><div class="row"><div class="avatar" style="background:var(--teal)">3</div><div><h3>💶 Auszahlung</h3><div class="meta">Verkauft? Du bekommst <b>65 % vom Verkaufspreis</b> mit einfacher Übersicht. Nicht verkauft nach 3 Monaten? Teile kommen zurück zu dir — nichts wird ohne dein Okay weggegeben.</div></div></div></div>
+</div>
+<h2>💶 Beispielrechnung</h2>
+<div class="filters">
+<label>Verkaufspreis eines Teils: <span id="svcLbl">40 €</span><input type="range" min="10" max="120" step="5" value="40" oninput="updateSvc(this.value)"></label>
+<div class="total">Du bekommst (65 %) <b id="svcOwner">26,00 €</b><br>Secondly-Provision (35 %) <b id="svcFee">14,00 €</b></div>
+<p class="meta">Kein Festpreis, kein Risiko: Verkauft sich nichts, kostet es dich nichts. Käufer-Gebühr und Versand laufen wie sonst in der App und werden offen gezeigt.</p>
+</div>
+<div class="protect">🤝 <b>Ehrlich gesagt:</b> Kleine Teile unter ca. 10 € lohnen sich einzeln kaum — dann schlagen wir ein Bündel vor oder sagen freundlich nein. Und eine Verkaufs-Garantie gibt es nicht, nur unsere Arbeit und Erfahrung.</div>
+<h2>🌼 Fair & sicher</h2>
+<div class="listcard"><p class="sub" style="margin:0">✓ Liste mit Foto bei der Übergabe<br>✓ Preis-Untergrenze kannst du festlegen („unter 20 € nicht")<br>✓ Mängel ehrlich im Text, wie bei unseren eigenen Sachen<br>✓ Rückgabe nach 3 Monaten, Spende nur mit deinem Okay<br>✓ Keine Fälschungen, keine geklauten Sachen</p></div>
+<div class="banner"><h3>🧸 Auch über Gruppen & Basare</h3><p>Beim Kinderbasar oder in deiner Gruppe erfährst du zuerst von Abgabe-Terminen in deiner Nähe — und deine Teile landen bei echten Leuten aus der Region.</p>
+<div class="row"><button class="btn mustard small" style="flex:1" onclick="go('groups')">Gruppen ansehen</button><button class="btn ghost small" style="flex:1" onclick="go('events')">Basar-Termine</button></div></div>
+<button class="btn block teal" onclick="serviceRequest()">🧺 Jetzt unverbindlich anfragen</button>
+<p class="meta" style="text-align:center">Nicht neu. Nicht langweilig. Nicht selbst gemacht. 🌼</p>`}
+function updateSvc(v){v=+v;$('#svcLbl').textContent=v+' €';$('#svcOwner').textContent=money(v*0.65);$('#svcFee').textContent=money(v*0.35)}
+function serviceRequest(){openSheet(`<button class="close" onclick="closeSheet()">✕</button><h2>🧺 Kleiderschrank-Service anfragen</h2>
+<p class="sub">Kurz ausfüllen, wir melden uns mit einem Abgabe-Termin in deiner Nähe. <b>Mock im Prototyp</b> — es werden keine echten Daten gesendet oder gespeichert.</p>
+<div class="filters">
+<label>Dein Name<input type="text" id="svcName" placeholder="z. B. Lena"></label>
+<label>Ort / PLZ<input type="text" id="svcPlace" placeholder="z. B. 95444 Bayreuth"></label>
+<label>Wie viele Teile ungefähr?<select id="svcCount"><option>5–10 Teile</option><option selected>10–30 Teile</option><option>30–50 Teile</option><option>Mehr als 50 — ganzer Schrank! 🧺</option></select></label>
+<label>Was ist dabei?<textarea id="svcWhat" placeholder="z. B. Damenkleidung Gr. 38, Kinderkleidung, ein paar Jacken …"></textarea></label>
+<label>Preis-Untergrenze (optional)<input type="text" id="svcMin" placeholder="z. B. Jacke nicht unter 25 €"></label>
+</div>
+<button class="btn block" style="margin-top:14px" onclick="serviceSubmit()">Anfrage senden 🌼</button>
+<p class="meta" style="text-align:center">Unverbindlich · keine Kosten ohne Verkauf · Rückgabe jederzeit möglich</p>`)}
+function serviceSubmit(){const n=($('#svcName').value||'').trim();openSheet(`<div class="success"><div class="big">🧺🌼</div><h2>Danke${n?', '+n:''}!</h2>
+<p class="sub">Deine Anfrage ist da (Mock). Wir melden uns mit einem Abgabe-Termin in deiner Nähe und schauen uns deine Sachen gemeinsam an.<br><br>Du bekommst <b>65 %</b> von jedem Verkauf — und musst dich um nichts kümmern.</p>
+<button class="btn block teal" onclick="closeSheet();go('groups')">👥 Bis dahin: Gruppen entdecken</button>
+<button class="btn block ghost" style="margin-top:10px" onclick="closeSheet()">Schließen</button></div>`)}
+
 function vMessages(){return `<h1>💬 Nachrichten</h1><p class="sub">Persönlich statt anonym — so wie auf dem Flohmarkt.</p>
 <div class="list chatlist">${Object.keys(chats).map(n=>{const last=chats[n][chats[n].length-1];return `<div class="listcard" onclick="openChat('${n}')"><div class="row"><div class="avatar" style="background:var(--teal)">${n[0]}</div><div style="flex:1"><h3>${n}</h3><div class="meta">${last.me?'Du: ':''}${last.t}</div></div><span>›</span></div></div>`}).join('')}</div>`}
 function openChat(name){chatWith=name;view='chat';render();window.scrollTo(0,document.body.scrollHeight)}
@@ -328,7 +370,7 @@ if(step===3)openSheet(`<div class="success"><div class="big">🌼🎉</div><h2>G
 function openSheet(html){$('#sheet').innerHTML=html;$('#overlay').classList.add('open')}
 function closeSheet(){$('#overlay').classList.remove('open')}
 function updateBadges(){$('#notifBadge').textContent=notifs.filter(n=>n.unread).length;$('#notifBadge').style.display=notifs.some(n=>n.unread)?'grid':'none'}
-const views={home:vHome,discover:vDiscover,groups:vGroups,events:vEvents,shops:vShops,sell:vSell,profile:vProfile,messages:vMessages,chat:vChat,notifications:vNotifications};
+const views={home:vHome,discover:vDiscover,groups:vGroups,events:vEvents,shops:vShops,services:vServices,sell:vSell,profile:vProfile,messages:vMessages,chat:vChat,notifications:vNotifications};
 function render(){
 $('#pills').innerHTML=pillItems.map(([v,l])=>`<button class="pill ${view===v?'active':''}" onclick="go('${v}')">${l}</button>`).join('');
 $('#bottomnav').innerHTML=navItems.map(([v,i,l])=>`<button class="navbtn ${v==='sell'?'sell':''} ${view===v?'active':''}" onclick="go('${v}')"><span>${i}</span>${l}</button>`).join('');
