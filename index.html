@@ -2,6 +2,8 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Secondly — Nicht neu. Nicht langweilig.</title>
+<meta name="description" content="Secondly Prototyp: Secondhand regional kaufen und verkaufen, Gruppen, Basare und kleine Brands.">
+<meta name="theme-color" content="#fff6e8">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 :root{--cream:rgb(255,246,232);--cream2:#fffaf0;--orange:#e86a17;--orange2:#f59a3c;--mustard:#e9b44c;--teal:#1f7a72;--teal2:#35a99b;--brown:#5c3a21;--ink:#3d2817;--mut:#7a6753;--line:#ecdcc4;--card:#fffdf7;--red:#d94f30}
@@ -25,12 +27,13 @@ main{padding:16px}
 h1{font-size:30px;line-height:1.05;margin:6px 0 8px;color:var(--brown)}h2{font-size:22px;margin:26px 0 12px;color:var(--brown)}h3{margin:0 0 6px}
 .sub{color:var(--mut);line-height:1.45}
 .hero{background:linear-gradient(135deg,#fff3d6,#ffe0b8);border:2px solid #f2cf9a;border-radius:26px;padding:18px;position:relative;overflow:hidden}
-.hero:after{content:"🌼 ☮";position:absolute;right:12px;top:8px;font-size:28px;opacity:.85}
+.hero:after{content:"🌼 ☮";position:absolute;right:12px;top:8px;font-size:28px;opacity:.85;pointer-events:none}
+@media(max-width:420px){.hero h1{max-width:82%}.slogan{display:none}.logo{max-width:150px}}
 .searchbar{display:flex;gap:8px;margin:14px 0}
 .searchbar input{flex:1;min-height:54px;border-radius:16px;border:2px solid var(--line);padding:0 16px;background:#fff;font-size:16px;min-width:0}
 .btn{border:0;border-radius:16px;padding:14px 18px;font-weight:900;min-height:52px;background:var(--orange);color:#fff;font-size:16px}
 .btn.teal{background:var(--teal)}.btn.brown{background:var(--brown)}.btn.ghost{background:#fff;color:var(--brown);border:2px solid var(--line)}.btn.mustard{background:var(--mustard);color:var(--brown)}.btn:disabled{opacity:.5}
-.btn.block{width:100%}.btn{white-space:nowrap}.btn.small{min-height:44px;padding:10px 14px;font-size:14px;border-radius:12px}
+.btn.block{width:100%;white-space:normal}.btn{white-space:nowrap}.btn.small{min-height:44px;padding:10px 14px;font-size:14px;border-radius:12px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:2px solid var(--line);background:#fff;border-radius:99px;padding:10px 14px;font-weight:800;min-height:44px}
 .chip.active{background:var(--teal);color:#fff;border-color:var(--teal)}
@@ -39,7 +42,7 @@ h1{font-size:30px;line-height:1.05;margin:6px 0 8px;color:var(--brown)}h2{font-s
 .thumb{height:150px;display:grid;place-items:center;font-size:64px;position:relative}
 .thumb .fav{position:absolute;top:8px;right:8px;width:42px;height:42px;border-radius:50%;border:0;background:#ffffffe8;font-size:20px;display:grid;place-items:center}
 .thumb .tag{position:absolute;left:8px;top:8px;background:#fffdf7e8;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:900;color:var(--teal)}
-.cardbody{padding:12px}.price{font-size:20px;font-weight:950;color:var(--orange)}.meta{color:var(--mut);font-size:13px;line-height:1.4}.title{font-weight:850;line-height:1.25;margin:2px 0 4px}
+.cardbody{padding:12px;cursor:pointer}.thumb{cursor:pointer}.price{font-size:20px;font-weight:950;color:var(--orange)}.meta{color:var(--mut);font-size:13px;line-height:1.4}.title{font-weight:850;line-height:1.25;margin:2px 0 4px}
 .banner{border-radius:24px;padding:18px;color:#fff;background:linear-gradient(120deg,var(--teal),#2b9a8a 55%,var(--mustard));margin:18px 0}
 .banner h3{font-size:22px}.banner p{margin:6px 0 12px;line-height:1.4}
 .row{display:flex;gap:12px;align-items:center}.between{justify-content:space-between}
@@ -58,7 +61,7 @@ input[type=range]{width:100%;accent-color:var(--orange);height:36px}
 .switch.on{background:var(--teal)}.switch.on:after{left:28px}
 .bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#fffdf7f2;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:40}
 .navbtn{border:0;background:none;padding:6px 2px;font-size:12px;font-weight:850;color:var(--mut);border-radius:14px;min-height:56px}
-.navbtn span{display:block;font-size:23px;line-height:1.1}.navbtn.active{color:var(--orange);background:#fff0dc}
+.navbtn span{display:block;font-size:23px;line-height:1.1}.navbtn.active{color:#b84a08;background:#fff0dc}
 .navbtn.sell span{width:48px;height:48px;margin:-18px auto 2px;background:var(--orange);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:28px;box-shadow:0 6px 16px #e86a1755;border:4px solid var(--cream)}
 .overlay{position:fixed;inset:0;background:#3d281766;z-index:60;display:none;align-items:flex-end;justify-content:center}
 .overlay.open{display:flex}
@@ -86,7 +89,7 @@ input[type=range]{width:100%;accent-color:var(--orange);height:36px}
 .toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);background:var(--brown);color:#fff;padding:14px 18px;border-radius:99px;font-weight:850;z-index:90;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%)}
 .success{text-align:center;padding:24px 8px}.success .big{font-size:76px}
-.empty{text-align:center;padding:36px 16px;color:var(--mut);font-size:17px;line-height:1.5}
+.empty{text-align:center;padding:36px 16px;color:var(--mut);font-size:17px;line-height:1.5;grid-column:1/-1}
 .datebox{width:64px;flex:0 0 64px;text-align:center;background:#fff0dc;border-radius:16px;padding:10px 4px;color:var(--orange);font-weight:950}.datebox b{font-size:24px;display:block}
 .progress{height:10px;background:#ead9bd;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--teal)}
 .kicker{font-size:12px;font-weight:950;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
@@ -109,23 +112,25 @@ input[type=range]{width:100%;accent-color:var(--orange);height:36px}
 <div class="toast" id="toast"></div>
 
 <script>
-const $=s=>document.querySelector(s), money=n=>n.toFixed(2).replace('.',',')+' €';
+const $=s=>document.querySelector(s), money=n=>(Number.isFinite(+n)?+n:0).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let view='home', favs=new Set([2,5]), joined=new Set([1]), going=new Set(), following=new Set([1]);
-let filters={q:'',cat:'Alle',size:'Alle',max:60,radius:25,pickup:false};
-let currentItem=null, buyChoice='pickup', chatWith='Mia aus Bayreuth', sellStep=1, sellEmoji='🧥', sellColor='#f6c177';
+let filters={q:'',cat:'Alle',size:'Alle',max:60,radius:25,pickup:false,allDE:false};
+let msgUnread=2, sellPickup=true, sellShip=true;
+let currentItem=null, buyChoice='pickup', buyDone=false, chatWith='Mia aus Bayreuth', sellStep=1, sellEmoji='🧥', sellColor='#f6c177';
 const cats=['Alle','Jacken','Shirts','Jeans','Kinder','Keramik','Kleider','Accessoires'];
 const items=[
-{id:1,t:'Vintage Wildleder-Jacke',p:49.9,cat:'Jacken',size:'M',emoji:'🧥',c:'#d99a5b',place:'Bayreuth',km:2,pickup:true,seller:'Dave & Agatha Kristy',rating:'5,0 (176)',cond:'Sehr gut',desc:'Echte Vintage-Jacke mit Charakter. Warm, weich, keine Löcher. Abholung in Bayreuth oder Versand.'},
-{id:2,t:'Batik-Shirt Handgemacht',p:14.9,cat:'Shirts',size:'L',emoji:'🌈',c:'#f2a65a',place:'Bayreuth',km:1,pickup:true,seller:'Secondly',rating:'5,0 (176)',cond:'Sehr gut',desc:'Jedes Batik-Shirt ist ein Unikat. Frisch gewaschen, bereit für den Sommer.'},
+{id:1,t:'Vintage Wildleder-Jacke',p:49.9,cat:'Jacken',size:'M',emoji:'🧥',c:'#d99a5b',place:'Bayreuth',km:2,pickup:true,seller:'Dave & Agatha Kristy',rating:'5,0 (184)',cond:'Sehr gut',desc:'Echte Vintage-Jacke mit Charakter. Warm, weich, keine Löcher. Abholung in Bayreuth oder Versand.'},
+{id:2,t:'Batik-Shirt Handgemacht',p:14.9,cat:'Shirts',size:'L',emoji:'🌈',c:'#f2a65a',place:'Bayreuth',km:1,pickup:true,seller:'Secondly',rating:'5,0 (184)',cond:'Sehr gut',desc:'Jedes Batik-Shirt ist ein Unikat. Frisch gewaschen, bereit für den Sommer.'},
 {id:3,t:'Bandshirt 90er Tour',p:24.9,cat:'Shirts',size:'M',emoji:'🎸',c:'#8fb8a8',place:'Kulmbach',km:18,pickup:false,seller:'Jonas K.',rating:'4,9 (41)',cond:'Gut',desc:'Original 90er Bandshirt, schöner Used-Look, keine Risse.'},
-{id:4,t:"Levi's 501 Skinny W27",p:29.9,cat:'Jeans',size:'W27',emoji:'👖',c:'#7fa6c9',place:'Bayreuth',km:3,pickup:true,seller:'Secondly',rating:'5,0 (176)',cond:'Sehr gut',desc:'Klassiker sitzt wie angegossen. Maße gern per Nachricht.'},
+{id:4,t:"Levi's 501 W27",p:29.9,cat:'Jeans',size:'W27',emoji:'👖',c:'#7fa6c9',place:'Bayreuth',km:3,pickup:true,seller:'Secondly',rating:'5,0 (184)',cond:'Sehr gut',desc:'Klassiker sitzt wie angegossen. Maße gern per Nachricht.'},
 {id:5,t:'Kinderkleid Sommer 98',p:8.5,cat:'Kinder',size:'98',emoji:'👗',c:'#f4b8c1',place:'Bindlach',km:6,pickup:true,seller:'Mia aus Bayreuth',rating:'5,0 (88)',cond:'Wie neu',desc:'Nur zweimal getragen, aus dem Kinderbasar-Schrank. Rauchfreier Haushalt.'},
-{id:6,t:'Keramik-Krug handbemalt',p:14.9,cat:'Keramik',size:'—',emoji:'🏺',c:'#c9d6a3',place:'Bayreuth',km:2,pickup:true,seller:'Secondly',rating:'5,0 (176)',cond:'Wie neu',desc:'Kleiner handbemalter Krug aus Oberhessen, max. 10 cm, ein echtes Schätzchen.'},
-{id:7,t:'Nike LA Dodgers Shirt M',p:19.9,cat:'Shirts',size:'M',emoji:'⚾',c:'#a8c3e8',place:'Bayreuth',km:4,pickup:true,seller:'Secondly',rating:'5,0 (176)',cond:'Sehr gut',desc:'Sportlich, sauber, keine Flecken.'},
-{id:8,t:'Scotch & Soda Ralston W32',p:34.9,cat:'Jeans',size:'W32',emoji:'👖',c:'#6f9bb3',place:'Bayreuth',km:2,pickup:true,seller:'Secondly',rating:'5,0 (176)',cond:'Sehr gut',desc:'Premium-Denim, toller Schnitt.'},
+{id:6,t:'Keramik-Krug handbemalt',p:14.9,cat:'Keramik',size:'—',emoji:'🏺',c:'#c9d6a3',place:'Bayreuth',km:2,pickup:true,seller:'Secondly',rating:'5,0 (184)',cond:'Wie neu',desc:'Kleiner handbemalter Krug aus Oberhessen, max. 10 cm, ein echtes Schätzchen.'},
+{id:7,t:'Nike LA Dodgers Shirt M',p:19.9,cat:'Shirts',size:'M',emoji:'⚾',c:'#a8c3e8',place:'Bayreuth',km:4,pickup:true,seller:'Secondly',rating:'5,0 (184)',cond:'Sehr gut',desc:'Sportlich, sauber, keine Flecken.'},
+{id:8,t:'Scotch & Soda Ralston W32',p:34.9,cat:'Jeans',size:'W32',emoji:'👖',c:'#6f9bb3',place:'Bayreuth',km:2,pickup:true,seller:'Secondly',rating:'5,0 (184)',cond:'Sehr gut',desc:'Premium-Denim, toller Schnitt.'},
 {id:9,t:'Kinder-Schneeanzug 92',p:18,cat:'Kinder',size:'92',emoji:'🧸',c:'#f6d186',place:'Heinersreuth',km:7,pickup:true,seller:'Familie Sommer',rating:'4,8 (23)',cond:'Gut',desc:'Warm und dicht, perfekt für den Winter.'},
 {id:10,t:'Retro Kleid 70er Blumen',p:32,cat:'Kleider',size:'38',emoji:'🌼',c:'#e9b44c',place:'Pegnitz',km:24,pickup:false,seller:'Vintage Herz',rating:'5,0 (132)',cond:'Sehr gut',desc:'70er Blumenkleid, dreht sich wie ein Traum.'},
-{id:11,t:'Räucherschnecke Keramik',p:14.9,cat:'Keramik',size:'—',emoji:'🐌',c:'#b7d3c5',place:'Bayreuth',km:1,pickup:true,seller:'Secondly',rating:'5,0 (176)',cond:'Gut',desc:'Große Keramik-Schnecke für Räucherkerzen. Kopf wurde von der Töpferei geklebt — ehrlich angegeben.'},
+{id:11,t:'Räucherschnecke Keramik',p:14.9,cat:'Keramik',size:'—',emoji:'🐌',c:'#b7d3c5',place:'Bayreuth',km:1,pickup:true,seller:'Secondly',rating:'5,0 (184)',cond:'Gut',desc:'Große Keramik-Schnecke für Räucherkerzen. Kopf wurde von der Töpferei geklebt — ehrlich angegeben.'},
 {id:12,t:'ONLY Shirt weiß M',p:9.9,cat:'Shirts',size:'M',emoji:'🤍',c:'#efe6d8',place:'Bayreuth',km:3,pickup:true,seller:'Agatha Kristy',rating:'5,0 (54)',cond:'Sehr gut',desc:'Basis-Shirt, passt zu allem.'},
 {id:13,t:'Leder-Boots EU 43',p:39.9,cat:'Accessoires',size:'43',emoji:'🥾',c:'#c98f5f',place:'Creußen',km:15,pickup:true,seller:'Tom R.',rating:'4,7 (19)',cond:'Gut',desc:'Robuste Boots, frisch gepflegt.'},
 {id:14,t:'Häkel-Tasche bunt',p:16,cat:'Accessoires',size:'—',emoji:'👜',c:'#e8a2b4',place:'Bayreuth',km:5,pickup:true,seller:'Kleine Wolke',rating:'5,0 (67)',cond:'Wie neu',desc:'Handgehäkelt von einer kleinen Brand aus der Region.'},
@@ -133,20 +138,20 @@ const items=[
 {id:16,t:'Denim-Jacke oversized',p:27.5,cat:'Jacken',size:'L',emoji:'🧥',c:'#87a8c8',place:'Hof',km:42,pickup:false,seller:'Vintage Herz',rating:'5,0 (132)',cond:'Sehr gut',desc:'Oversized Denim, zeitlos und robust.'},
 ];
 const groups=[
-{id:1,icon:'🧸',name:'Kinderbasar Bayreuth',members:2841,desc:'Alles rund ums Kind: Kleidung, Spielzeug, Basar-Termine und ehrliche Preise aus der Nachbarschaft.',next:'Sa, 10. Jan · Stadthalle Bayreuth'},
-{id:2,icon:'🌼',name:'Vintage-Liebhaber Oberfranken',members:1204,desc:'70er, 80er, 90er — zeigen, tauschen, fachsimpeln. Kein Fast Fashion.',next:'Fr, 16. Jan · Vintage-Stammtisch'},
-{id:3,icon:'🏺',name:'Flohmarkt-Freunde',members:3672,desc:'Wo ist der nächste Flohmarkt? Wer hat einen Stand frei? Hier erfährst du es zuerst.',next:'So, 18. Jan · Flohmarkt Volksfestplatz'},
-{id:4,icon:'🎒',name:'Schulbasar & Schulstart',members:856,desc:'Schultaschen, Bücher, Sportzeug — von Eltern für Eltern.',next:'Sa, 24. Jan · Grundschule St. Georgen'},
-{id:5,icon:'🌈',name:'Batik & Handgemacht',members:643,desc:'Kleine Brands, Handarbeit und Unikate aus der Region.',next:'Sa, 31. Jan · Kreativmarkt'},
+{id:1,icon:'🧸',name:'Kinderbasar Bayreuth',members:2841,desc:'Alles rund ums Kind: Kleidung, Spielzeug, Basar-Termine und ehrliche Preise aus der Nachbarschaft.',next:'Sa, 9. Jan · Stadthalle Bayreuth'},
+{id:2,icon:'🌼',name:'Vintage-Liebhaber Oberfranken',members:1204,desc:'70er, 80er, 90er — zeigen, tauschen, fachsimpeln. Kein Fast Fashion.',next:'Fr, 15. Jan · Vintage-Stammtisch'},
+{id:3,icon:'🏺',name:'Flohmarkt-Freunde',members:3672,desc:'Wo ist der nächste Flohmarkt? Wer hat einen Stand frei? Hier erfährst du es zuerst.',next:'So, 17. Jan · Flohmarkt Volksfestplatz'},
+{id:4,icon:'🎒',name:'Schulbasar & Schulstart',members:856,desc:'Schultaschen, Bücher, Sportzeug — von Eltern für Eltern.',next:'Sa, 23. Jan · Grundschule St. Georgen'},
+{id:5,icon:'🌈',name:'Batik & Handgemacht',members:643,desc:'Kleine Brands, Handarbeit und Unikate aus der Region.',next:'Sa, 30. Jan · Kreativmarkt'},
 ];
 const events=[
-{id:1,d:'10',m:'JAN',icon:'🧸',name:'Kinderbasar Bayreuth',place:'Stadthalle Bayreuth',time:'9–13 Uhr',people:412,desc:'Über 80 Tische mit Kinderkleidung, Spielzeug und Kuchenbuffet.'},
-{id:2,d:'18',m:'JAN',icon:'🏺',name:'Flohmarkt am Volksfestplatz',place:'Volksfestplatz Bayreuth',time:'7–15 Uhr',people:980,desc:'Der große Sonntagsklassiker. Stand anmelden in der Gruppe Flohmarkt-Freunde.'},
-{id:3,d:'23',m:'JAN',icon:'👗',name:'Kleidertausch-Party',place:'Kulturhaus Neuneinhalb',time:'18–21 Uhr',people:96,desc:'Bring 5 Teile, nimm 5 Teile. Musik, Getränke, gute Leute.'},
+{id:1,d:'9',m:'JAN',icon:'🧸',name:'Kinderbasar Bayreuth',place:'Stadthalle Bayreuth',time:'9–13 Uhr',people:412,desc:'Über 80 Tische mit Kinderkleidung, Spielzeug und Kuchenbuffet.'},
+{id:2,d:'17',m:'JAN',icon:'🏺',name:'Flohmarkt am Volksfestplatz',place:'Volksfestplatz Bayreuth',time:'7–15 Uhr',people:980,desc:'Der große Sonntagsklassiker. Stand anmelden in der Gruppe Flohmarkt-Freunde.'},
+{id:3,d:'22',m:'JAN',icon:'👗',name:'Kleidertausch-Party',place:'Kulturhaus Neuneinhalb',time:'18–21 Uhr',people:96,desc:'Bring 5 Teile, nimm 5 Teile. Musik, Getränke, gute Leute.'},
 {id:4,d:'07',m:'FEB',icon:'🌼',name:'Vintage-Markt Oberfranken',place:'Oberfrankenhalle',time:'10–17 Uhr',people:530,desc:'Kleine Brands, echte Vintage-Schätze und Secondly-Stand.'},
 ];
 const brands=[
-{id:1,ini:'SE',c:'#e86a17',name:'Secondly',followers:'1.248',desc:'Vintage & Secondhand von Dave & Agatha Kristy aus Bayreuth.',emoji:'🌼'},
+{id:1,ini:'SE',c:'#e86a17',name:'Secondly',followers:'1.461',desc:'Vintage & Secondhand von Dave & Agatha Kristy aus Bayreuth.',emoji:'🌼'},
 {id:2,ini:'VH',c:'#1f7a72',name:'Vintage Herz',followers:'864',desc:'Handverlesene 60er–90er Kleider und Jacken.',emoji:'👗'},
 {id:3,ini:'KW',c:'#c65d8f',name:'Kleine Wolke',followers:'412',desc:'Gehäkelte Taschen und Kinderaccessoires, handgemacht.',emoji:'🧶'},
 {id:4,ini:'RB',c:'#7a5aa6',name:'Retro Bayreuth',followers:'629',desc:'Bandshirts, Denim und Sportklassiker.',emoji:'🎸'},
@@ -154,7 +159,7 @@ const brands=[
 let notifs=[
 {icon:'❤️',t:'Dein Batik-Shirt wurde favorisiert',s:'vor 12 Min. · 3 neue Favoriten heute',unread:true},
 {icon:'💬',t:'Mia hat dir geschrieben',s:'„Ist das Kinderkleid noch da?“ · vor 1 Std.',unread:true},
-{icon:'🧸',t:'Kinderbasar Bayreuth: neuer Termin',s:'Sa, 10. Jan in der Stadthalle · vor 3 Std.',unread:true},
+{icon:'🧸',t:'Kinderbasar Bayreuth: neuer Termin',s:'Sa, 9. Jan in der Stadthalle · vor 3 Std.',unread:true},
 {icon:'⭐',t:'Neue 5-Sterne-Bewertung',s:'„Super freundlich, schnelle Abholung!“ · gestern',unread:false},
 {icon:'📦',t:'Paket unterwegs',s:'Dein Verkauf an Lena ist versendet · gestern',unread:false},
 ];
@@ -167,9 +172,9 @@ const navItems=[['home','🏠','Start'],['discover','🔍','Entdecken'],['sell',
 const pillItems=[['home','🏠 Feed'],['discover','🔍 Suche'],['groups','👥 Gruppen'],['events','🎉 Events'],['shops','🌼 Shops'],['services','🧺 Services'],['messages','💬 Nachrichten'],['sell','📸 Verkaufen'],['profile','👤 Profil']];
 
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
-function go(v){view=v;location.hash=v;render();window.scrollTo({top:0})}
-function card(it){return `<article class="card"><div class="thumb" style="background:linear-gradient(135deg,${it.c},#fff3d6)" onclick="openItem(${it.id})"><span>${it.emoji}</span>${it.pickup?'<span class="tag">📍 Abholung</span>':''}<button class="fav" aria-label="Favorit" onclick="event.stopPropagation();toggleFav(${it.id},this)">${favs.has(it.id)?'❤️':'🤍'}</button></div><div class="cardbody" onclick="openItem(${it.id})"><div class="price">${money(it.p)}</div><div class="title">${it.t}</div><div class="meta">Gr. ${it.size} · ${it.cond}<br>📍 ${it.place} · ${it.km} km</div></div></article>`}
-function toggleFav(id,el){favs.has(id)?favs.delete(id):favs.add(id);el.textContent=favs.has(id)?'❤️':'🤍';toast(favs.has(id)?'❤️ Zu Favoriten hinzugefügt':'Aus Favoriten entfernt')}
+function go(v){if(!views[v])v='home';view=v;if(v==='messages')msgUnread=0;location.hash=v;render();window.scrollTo({top:0})}
+function card(it){return `<article class="card"><div class="thumb" style="background:linear-gradient(135deg,${it.c},#fff3d6)" onclick="openItem(${it.id})"><span>${it.emoji}</span>${it.pickup?'<span class="tag">📍 Abholung</span>':''}<button class="fav" aria-label="Favorit" aria-pressed="${favs.has(it.id)}" onclick="event.stopPropagation();toggleFav(${it.id},this)">${favs.has(it.id)?'❤️':'🤍'}</button></div><div class="cardbody" onclick="openItem(${it.id})"><div class="price">${money(it.p)}</div><div class="title">${it.t}</div><div class="meta">Gr. ${it.size} · ${it.cond}<br>📍 ${it.place} · ${it.km} km</div></div></article>`}
+function toggleFav(id,el){if(!items.some(i=>i.id===id))return;favs.has(id)?favs.delete(id):favs.add(id);el.textContent=favs.has(id)?'❤️':'🤍';el.setAttribute('aria-pressed',favs.has(id));toast(favs.has(id)?'❤️ Zu Favoriten hinzugefügt':'Aus Favoriten entfernt')}
 function sectionHead(t,action,fn){return `<div class="row between"><h2>${t}</h2>${action?`<button class="btn ghost small" onclick="${fn}">${action}</button>`:''}</div>`}
 
 function vHome(){return `
@@ -179,7 +184,7 @@ function vHome(){return `
 <div class="chips">${cats.map(c=>`<button class="chip ${c==='Alle'?'active':''}" onclick="filters.cat='${c}';go('discover')">${c}</button>`).join('')}</div>
 ${sectionHead('📍 Neu in deiner Nähe','Alle ansehen →',"go('discover')")}
 <div class="grid">${items.filter(i=>i.km<=6).slice(0,6).map(card).join('')}</div>
-<div class="banner"><h3>🧸 Kinderbasar Bayreuth</h3><p>Sa, 10. Jan · 9–13 Uhr · Stadthalle<br>412 Leute sind schon dabei. Stand noch frei!</p><button class="btn mustard" onclick="go('events')">Event ansehen 🎉</button></div>
+<div class="banner"><h3>🧸 Kinderbasar Bayreuth</h3><p>Sa, 9. Jan · 9–13 Uhr · Stadthalle<br>412 Leute sind schon dabei. Stand noch frei!</p><button class="btn mustard" onclick="go('events')">Event ansehen 🎉</button></div>
 ${sectionHead('🌼 Kleine Brands entdecken','Alle Shops →',"go('shops')")}
 <div class="list">${brands.slice(0,2).map(brandCard).join('')}</div>
 <div class="listcard" style="margin-top:16px"><div class="row"><div style="font-size:34px">🌼</div><div style="flex:1"><b>Secondly Plus</b><div class="meta">Mini-Abo 2,99 €/Monat, freiwillig — spart die Kaufgebühr.</div></div><button class="btn mustard small" onclick="go('profile')">Ansehen</button></div></div>
@@ -188,54 +193,62 @@ ${sectionHead('👥 Deine Gruppen','Alle Gruppen →',"go('groups')")}
 <div class="banner" style="background:linear-gradient(120deg,var(--orange),var(--mustard))"><h3>📸 Schrank voll?</h3><p>Foto machen, Preis drauf, in 1 Minute regional eingestellt. So einfach geht Verkaufen.</p><button class="btn brown" onclick="go('sell')">Jetzt verkaufen</button></div>
 <div class="banner" style="background:linear-gradient(120deg,var(--brown),var(--orange))"><h3>🧺 Keine Lust auf Verkaufen?</h3><p><b>Kleiderschrank-Service:</b> Sachen regional abgeben, wir fotografieren, texten und verkaufen für dich. Du bekommst 65 % vom Verkaufspreis.</p><button class="btn mustard" onclick="go('services')">Service ansehen 🌼</button></div>`}
 
-function filtered(){return items.filter(i=>(filters.cat==='Alle'||i.cat===filters.cat)&&(filters.size==='Alle'||i.size===filters.size)&&i.p<=filters.max&&i.km<=filters.radius&&(!filters.pickup||i.pickup)&&(!filters.q||(i.t+' '+i.cat+' '+i.place).toLowerCase().includes(filters.q.toLowerCase())))}
+function filtered(){const max=Number.isFinite(filters.max)?filters.max:60,rad=Number.isFinite(filters.radius)?filters.radius:25;
+const words=String(filters.q||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+return items.filter(i=>(filters.cat==='Alle'||i.cat===filters.cat)&&(filters.size==='Alle'||i.size===filters.size)&&i.p<=max&&(filters.allDE||i.km<=rad)&&(!filters.pickup||i.pickup)&&words.every(w=>(i.t+' '+i.cat+' '+i.place+' '+i.seller).toLowerCase().includes(w)))}
 function vDiscover(){const list=filtered();const sizes=['Alle',...new Set(items.map(i=>i.size))];return `
 <h1>🔍 Entdecken</h1><p class="sub">Deutschlandweit verfügbar — aber deine Nähe zuerst. Umkreis einstellen und regional abholen oder deutschlandweit versenden lassen.</p>
 <div class="filters">
-<div class="searchbar" style="margin:0"><input placeholder="Was suchst du?" value="${filters.q}" oninput="filters.q=this.value;refreshGrid()"></div>
+<div class="searchbar" style="margin:0"><input placeholder="Was suchst du?" value="${esc(filters.q)}" oninput="filters.q=this.value;refreshGrid()"></div>
 <div class="chips">${cats.map(c=>`<button class="chip ${filters.cat===c?'active':''}" onclick="filters.cat='${c}';render()">${c}</button>`).join('')}</div>
 <div class="frow"><label>Größe<select onchange="filters.size=this.value;render()">${sizes.map(s=>`<option ${filters.size===s?'selected':''}>${s}</option>`).join('')}</select></label>
 <label>Max. Preis: <span id="maxLbl">${filters.max} €</span><input type="range" min="5" max="60" value="${filters.max}" oninput="filters.max=+this.value;document.getElementById('maxLbl').textContent=this.value+' €';refreshGrid()"></label></div>
 <label>📍 Umkreis um Bayreuth: <span id="radLbl">${filters.radius} km</span><input type="range" min="2" max="50" value="${filters.radius}" oninput="filters.radius=+this.value;document.getElementById('radLbl').textContent=this.value+' km';refreshGrid()"></label>
+<div class="switchrow"><span>🇩🇪 Ganz Deutschland anzeigen</span><button class="switch ${filters.allDE?'on':''}" onclick="filters.allDE=!filters.allDE;render()" aria-label="Ganz Deutschland"></button></div>
 <div class="switchrow"><span>🤝 Nur Abholung in der Nähe</span><button class="switch ${filters.pickup?'on':''}" onclick="filters.pickup=!filters.pickup;render()" aria-label="Nur Abholung"></button></div>
 </div>
 <p class="sub" id="count"><b>${list.length} Artikel</b> gefunden · sortiert nach Nähe</p>
-<div class="grid" id="grid">${list.sort((a,b)=>a.km-b.km).map(card).join('')||'<div class="empty">🌼 Nichts gefunden.<br>Erweitere den Umkreis oder Preis.</div>'}</div>`}
-function refreshGrid(){const list=filtered();$('#grid').innerHTML=list.sort((a,b)=>a.km-b.km).map(card).join('')||'<div class="empty">🌼 Nichts gefunden.</div>';$('#count').innerHTML=`<b>${list.length} Artikel</b> gefunden · sortiert nach Nähe`}
+<div class="grid" id="grid">${[...list].sort((a,b)=>a.km-b.km).map(card).join('')||'<div class="empty">🌼 Nichts gefunden.<br>Erweitere den Umkreis oder Preis.</div>'}</div>`}
+function refreshGrid(){if(!$('#grid')||!$('#count'))return;const list=filtered();$('#grid').innerHTML=[...list].sort((a,b)=>a.km-b.km).map(card).join('')||'<div class="empty">🌼 Nichts gefunden.</div>';$('#count').innerHTML=`<b>${list.length} Artikel</b> gefunden · sortiert nach Nähe`}
 
 function groupCard(g){return `<div class="listcard"><div class="row"><div class="avatar" style="background:var(--teal)">${g.icon}</div><div style="flex:1"><h3>${g.name}</h3><div class="meta">👥 ${g.members.toLocaleString('de-DE')} Mitglieder<br>📅 ${g.next}</div></div></div><p class="sub">${g.desc}</p><div class="row"><button class="btn ${joined.has(g.id)?'ghost':'teal'} small" style="flex:1" onclick="toggleJoin(${g.id})">${joined.has(g.id)?'✓ Dabei':'Beitreten'}</button><button class="btn ghost small" style="flex:1" onclick="openGroup(${g.id})">Pinnwand ansehen</button></div></div>`}
-function toggleJoin(id){joined.has(id)?joined.delete(id):joined.add(id);toast(joined.has(id)?'🎉 Willkommen in der Gruppe!':'Gruppe verlassen');render()}
+function toggleJoin(id){if(!groups.some(g=>g.id===id))return;joined.has(id)?joined.delete(id):joined.add(id);toast(joined.has(id)?'🎉 Willkommen in der Gruppe!':'Gruppe verlassen');render()}
 function vGroups(){return `<h1>👥 Gruppen & Basare</h1><p class="sub">Deine Kommune: Kinderbasare, Flohmarkt-Freunde und Vintage-Leute aus der Region.</p><div class="list">${groups.map(groupCard).join('')}</div>
 <button class="btn block mustard" style="margin-top:16px" onclick="createGroup()">＋ Eigene Gruppe gründen</button><p class="meta" style="text-align:center">Jeder darf eine Gruppe gründen — wir prüfen kurz, damit es fair und sicher bleibt. 🌼</p>`}
-function openGroup(id){const g=groups.find(x=>x.id===id);openSheet(`
+function openGroup(id){const g=groups.find(x=>x.id===id);if(!g){toast('👥 Gruppe nicht gefunden');return}openSheet(`
 <button class="close" onclick="closeSheet()">✕</button><div style="font-size:54px">${g.icon}</div><h2 style="margin-top:4px">${g.name}</h2>
 <p class="sub">${g.desc}</p><p><b>👥 ${g.members.toLocaleString('de-DE')} Mitglieder</b> · 📍 Bayreuth & Umgebung</p>
 <button class="btn ${joined.has(g.id)?'ghost':'teal'} block" onclick="toggleJoin(${g.id});openGroup(${g.id})">${joined.has(g.id)?'✓ Du bist dabei':'Beitreten'}</button>
 <h2>📅 Nächste Basar-Termine</h2><div class="listcard"><b>${g.next}</b><div class="meta">Einlass für Schwangere 30 Min. früher · Kuchenbuffet 🍰</div></div>
 <h2>📌 Pinnwand</h2>
-<div class="review"><b>Mia</b> · vor 2 Std.<br>Verkaufe Kinderkleidung Gr. 92–104 am Samstag, Tisch 14. Kommt vorbei! 🧸</div>
+<div id="wallPosts"><div class="review"><b>Mia</b> · vor 2 Std.<br>Verkaufe Kinderkleidung Gr. 92–104 am Samstag, Tisch 14. Kommt vorbei! 🧸</div>
 <div class="review"><b>Familie Sommer</b> · gestern<br>Wer hat noch einen gut erhaltenen Kinderwagen? Gern Abholung in Bayreuth.</div>
 <div class="review"><b>Admin-Team</b> · gestern<br>Bitte ehrliche Zustandsangaben und faire Preise — so bleibt unsere Kommune stark. 🌼</div>
-<div class="chatinput"><input id="wallInput" placeholder="Beitrag schreiben …"><button class="btn teal" onclick="toast('📌 Beitrag gepostet (Mock)');document.getElementById('wallInput').value=''">Posten</button></div>`)}
+</div><div class="chatinput"><input id="wallInput" placeholder="Beitrag schreiben …" onkeydown="if(event.key==='Enter')postWall()"><button class="btn teal" onclick="postWall()">Posten</button></div>`)}
+function postWall(){const i=document.getElementById('wallInput'),v=i.value.trim().slice(0,500);if(!v){toast('📌 Bitte erst etwas schreiben');return}document.getElementById('wallPosts').insertAdjacentHTML('afterbegin',`<div class="review"><b>Dave</b> · gerade eben<br>${esc(v)}</div>`);i.value='';toast('📌 Beitrag gepostet (Mock)')}
 
-function createGroup(){openSheet(`<button class="close" onclick="closeSheet()">✕</button><h2>👥 Gruppe gründen</h2><p class="sub">Jeder darf eine Gruppe gründen. <b>Wir prüfen kurz</b> (meist innerhalb von 24 Std.), damit keine Scammer und keine Großhändler reinkommen.</p><label class="sub">Gruppenname<input type="text" id="gName" placeholder="z. B. Kinderbasar Hof"></label><br><label class="sub">Worum geht's?<textarea id="gDesc" placeholder="Kurz beschreiben …"></textarea></label><button class="btn block teal" style="margin-top:14px" onclick="closeSheet();toast('🌼 Eingereicht! Wir prüfen kurz und melden uns per Glocke 🔔')">Zur Prüfung einreichen</button>`)}
+function createGroup(){openSheet(`<button class="close" onclick="closeSheet()">✕</button><h2>👥 Gruppe gründen</h2><p class="sub">Jeder darf eine Gruppe gründen. <b>Wir prüfen kurz</b> (meist innerhalb von 24 Std.), damit keine Scammer und keine Großhändler reinkommen.</p><label class="sub">Gruppenname<input type="text" id="gName" placeholder="z. B. Kinderbasar Hof"></label><br><label class="sub">Worum geht's?<textarea id="gDesc" placeholder="Kurz beschreiben …"></textarea></label><button class="btn block teal" style="margin-top:14px" onclick="submitGroup()">Zur Prüfung einreichen</button>`)}
+function submitGroup(){const n=document.getElementById('gName').value.trim();if(n.length<3){toast('👥 Bitte einen Gruppennamen eingeben');return}closeSheet();toast('🌼 „'+n.slice(0,40)+'“ eingereicht! Wir prüfen kurz 🔔')}
 function vEvents(){return `<h1>🎉 Events in deiner Nähe</h1><p class="sub">Basare, Flohmärkte und Kleidertausch — Secondhand ist am schönsten zusammen.</p>
 <div class="list">${events.map(e=>`<div class="listcard"><div class="row"><div class="datebox"><b>${e.d}</b>${e.m}</div><div style="flex:1"><h3>${e.icon} ${e.name}</h3><div class="meta">📍 ${e.place}<br>🕐 ${e.time} · 👥 ${e.people+(going.has(e.id)?1:0)} dabei</div></div></div><p class="sub">${e.desc}</p><button class="btn ${going.has(e.id)?'ghost':'teal'} block" onclick="toggleGoing(${e.id})">${going.has(e.id)?'✓ Du bist dabei — bis dann!':'Dabei sein 🎉'}</button></div>`).join('')}</div>
 <button class="btn block mustard" style="margin-top:16px" onclick="createEvent()">＋ Event erstellen</button>`}
-function toggleGoing(id){going.has(id)?going.delete(id):going.add(id);toast(going.has(id)?'🎉 Eingetragen! Erinnerung kommt per Glocke 🔔':'Abgemeldet');render()}
+function toggleGoing(id){if(!events.some(e=>e.id===id))return;going.has(id)?going.delete(id):going.add(id);toast(going.has(id)?'🎉 Eingetragen! Erinnerung kommt per Glocke 🔔':'Abgemeldet');render()}
 function createEvent(){openSheet(`<button class="close" onclick="closeSheet()">✕</button><h2>🎉 Event erstellen</h2>
 <label class="sub">Name<input type="text" id="evName" placeholder="z. B. Hof-Flohmarkt in der Altstadt"></label><br>
 <label class="sub">Ort<input type="text" id="evPlace" placeholder="Ort in Bayreuth"></label><br>
 <label class="sub">Datum<input type="text" id="evDate" placeholder="z. B. Sa, 14. Feb"></label>
 <button class="btn block" style="margin-top:16px" onclick="submitEvent()">Event veröffentlichen</button>`)}
-function submitEvent(){const n=$('#evName').value.trim()||'Mein Flohmarkt';events.unshift({id:Date.now(),d:'14',m:'FEB',icon:'🌼',name:n,place:$('#evPlace').value||'Bayreuth',time:'10–15 Uhr',people:1,desc:'Von Dave erstellt — kommt vorbei!'});closeSheet();go('events');toast('🎉 Event ist live!')}
+function submitEvent(){const n=$('#evName').value.trim(),pl=$('#evPlace').value.trim();
+if(n.length<3||!pl){toast('🎉 Bitte Name und Ort ausfüllen');return}
+const dm=($('#evDate').value.match(/(\d{1,2})\.?\s*(Jan|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez)/i)||[]);
+if(!dm[1]||+dm[1]<1||+dm[1]>31){toast('🎉 Bitte ein gültiges Datum, z. B. Sa, 14. Feb');return}events.unshift({id:Date.now(),d:dm[1]||'14',m:(dm[2]||'Feb').toUpperCase().replace('MÄR','MRZ'),icon:'🌼',name:esc(n),place:esc($('#evPlace').value.trim())||'Bayreuth',time:'10–15 Uhr',people:1,desc:'Von Dave erstellt — kommt vorbei!'});closeSheet();go('events');toast('🎉 Event ist live!')}
 
 function brandCard(b){return `<div class="listcard"><div class="row"><div class="avatar" style="background:${b.c}">${b.ini}</div><div style="flex:1"><h3>${b.emoji} ${b.name}</h3><div class="meta">${b.followers} Follower · Kleine Brand 🌼</div></div><button class="btn ${following.has(b.id)?'ghost':'small'} small" onclick="toggleFollow(${b.id})">${following.has(b.id)?'✓ Folgst du':'Folgen'}</button></div><p class="sub">${b.desc}</p><div class="row">${items.filter(i=>i.seller.includes(b.name.split(' ')[0])).slice(0,3).map(i=>`<button class="chip" onclick="openItem(${i.id})">${i.emoji} ${money(i.p)}</button>`).join('')||'<span class="meta">Neue Teile kommen bald 🌼</span>'}</div></div>`}
-function toggleFollow(id){following.has(id)?following.delete(id):following.add(id);toast(following.has(id)?'🌼 Du folgst dieser Brand':'Nicht mehr gefolgt');render()}
+function toggleFollow(id){if(!brands.some(b=>b.id===id))return;following.has(id)?following.delete(id):following.add(id);toast(following.has(id)?'🌼 Du folgst dieser Brand':'Nicht mehr gefolgt');render()}
 function vShops(){return `<h1>🌼 Kleine Brands & Shops</h1><p class="sub">Nur kleine Brands, keine Großhändler: kleine Labels und Vintage-Shops aus ganz Deutschland — fair und persönlich.</p><div class="list">${brands.map(brandCard).join('')}</div>
 <div class="banner"><h3>🏪 Eigenen Shop eröffnen?</h3><p>Nur für kleine Brands (keine Großhändler): eigene Kleiderstange, Follower, Events — alles an einem Ort.</p><button class="btn mustard" onclick="toast('🌼 Shop-Eröffnung: Mock im Prototyp')">Shop starten</button></div>`}
 
-function vSell(){const dots=`<div class="steps">${[1,2,3].map(i=>`<div class="stepdot ${sellStep>=i?'on':''}"></div>`).join('')}</div>`;
+function vSell(){if(![1,2,3].includes(sellStep))sellStep=1;const dots=`<div class="steps">${[1,2,3].map(i=>`<div class="stepdot ${sellStep>=i?'on':''}"></div>`).join('')}</div>`;
 if(sellStep===1)return `<h1>📸 Verkaufen</h1><p class="sub">Schritt 1 von 3 · Foto machen — fertig. Den Rest machen wir einfach.</p>${dots}
 <button class="photo" onclick="cyclePhoto()"><span id="sellEmoji">${sellEmoji}</span><small>Tippen für Foto (Mock)<br>📷 Oder aus Galerie wählen</small></button>
 <p class="sub">💡 Tipp: Tageslicht + einfarbiger Hintergrund = verkauft sich doppelt so schnell.</p>
@@ -251,22 +264,22 @@ if(sellStep===2)return `<h1>✏️ Beschreiben</h1><p class="sub">Schritt 2 von 
 <div class="row"><button class="btn ghost" style="flex:1" onclick="sellStep=1;render()">← Zurück</button><button class="btn" style="flex:2" onclick="saveSellDraft();sellStep=3;render()">Weiter →</button></div>`;
 return `<h1>📍 Regional einstellen</h1><p class="sub">Schritt 3 von 3 · Leute in deiner Nähe sehen es zuerst.</p>${dots}
 <div class="listcard"><div class="row"><div class="avatar" style="background:${sellColor};font-size:28px">${sellEmoji}</div><div><h3>${window._draft?window._draft.t:'Vintage Jacke'}</h3><div class="price">${window._draft?money(window._draft.p):''}</div><div class="meta">📍 Bayreuth · wird in der Nähe gezeigt</div></div></div></div>
-<button class="choice sel" onclick="this.classList.toggle('sel')">🤝 Abholung in Bayreuth anbieten <span class="meta">(kostenlos, persönlich)</span></button>
-<button class="choice sel" onclick="this.classList.toggle('sel')">📦 Versand anbieten <span class="meta">(Label erstellen wir für dich)</span></button>
+<button class="choice ${sellPickup?'sel':''}" onclick="sellPickup=!sellPickup;this.classList.toggle('sel',sellPickup)">🤝 Abholung in Bayreuth anbieten <span class="meta">(kostenlos, persönlich)</span></button>
+<button class="choice ${sellShip?'sel':''}" onclick="sellShip=!sellShip;this.classList.toggle('sel',sellShip)">📦 Versand anbieten <span class="meta">(Label erstellen wir für dich)</span></button>
 <div class="protect">🛡️ <b>Sicher verkaufen:</b> Geld kommt erst zu dir, wenn der Käufer zufrieden ist. Kein Stress, keine Scammer.</div>
 <div class="row" style="margin-top:14px"><button class="btn ghost" style="flex:1" onclick="sellStep=2;render()">← Zurück</button><button class="btn teal" style="flex:2" onclick="publishItem()">🌼 Jetzt einstellen</button></div>
 
 `}
 function cyclePhoto(){const e=['🧥','👗','👖','🌈','🏺','🧸','🎸'];sellEmoji=e[(e.indexOf(sellEmoji)+1)%e.length];$('#sellEmoji').textContent=sellEmoji;toast('📸 Foto aufgenommen (Mock)')}
-function saveSellDraft(){window._draft={t:$('#sTitle').value||'Mein Teil',p:parseFloat($('#sPrice').value)||10,cat:$('#sCat').value,size:$('#sSize').value,cond:$('#sCond').value,desc:$('#sDesc').value}}
-function publishItem(){const d=window._draft||{t:'Vintage Jacke',p:24.9,cat:'Jacken',size:'M',cond:'Sehr gut',desc:''};
-items.unshift({id:Date.now(),t:d.t,p:d.p,cat:d.cat,size:d.size,emoji:sellEmoji,c:sellColor,place:'Bayreuth',km:0,pickup:true,seller:'Dave & Agatha Kristy',rating:'5,0 (176)',cond:d.cond,desc:d.desc});
+function saveSellDraft(){const price=parseFloat(($('#sPrice').value||'').replace(',','.'));window._draft={t:esc($('#sTitle').value.trim().slice(0,80))||'Mein Teil',p:Number.isFinite(price)&&price>0?Math.min(10000,Math.round(price*100)/100):10,cat:$('#sCat').value,size:esc($('#sSize').value.trim().slice(0,12))||'—',cond:$('#sCond').value,desc:esc($('#sDesc').value.trim().slice(0,500))}}
+function publishItem(){if(!sellPickup&&!sellShip){toast('🤝 Bitte Abholung oder Versand anbieten');return}if(!window._draft){toast('🌼 Schon eingestellt — kein Doppelklick nötig');return}const d=window._draft;window._draft=null;
+items.unshift({id:Date.now(),t:d.t,p:d.p,cat:d.cat,size:d.size,emoji:sellEmoji,c:sellColor,place:'Bayreuth',km:0,pickup:sellPickup,seller:'Dave & Agatha Kristy',rating:'5,0 (184)',cond:d.cond,desc:d.desc});
 sellStep=1;openSheet(`<div class="success"><div class="big">🌼🎉</div><h2>Dein Teil hängt auf der Stange!</h2><p class="sub"><b>${d.t}</b> für ${money(d.p)} ist jetzt regional sichtbar.<br>Wir melden uns per Glocke, wenn jemand interessiert ist.</p><div class="listcard" style="text-align:left;margin:14px 0"><b>📦 Versandlabel direkt in der App</b><div class="row" style="margin-top:10px"><div style="font-size:64px;line-height:1">▦</div><div class="meta">QR-Code scannen, Label wird im Paketshop gedruckt — kein Drucker zu Hause nötig. Oder Abholung in Bayreuth anbieten. 🤝</div></div></div><button class="btn block teal" onclick="closeSheet();go('profile')">Meine Kleiderstange ansehen</button><button class="btn block ghost" style="margin-top:10px" onclick="closeSheet();go('sell')">Noch ein Teil verkaufen</button></div>`)}
 
 function vProfile(){const mine=items.filter(i=>i.seller.includes('Dave')||i.seller.includes('Secondly')||i.seller.includes('Agatha'));return `
 <div class="listcard"><div class="row"><div class="avatar" style="background:var(--orange);width:72px;height:72px;flex-basis:72px;font-size:34px">🌼</div>
-<div><h2 style="margin:0">Dave & Agatha Kristy</h2><div class="stars">★★★★★</div><div class="meta">5,0 · 176 Bewertungen · 📍 Bayreuth<br>@secondly.vintage.secondhand</div></div></div>
-<div class="statgrid"><div class="stat"><b>${mine.length+480}</b>Artikel</div><div class="stat"><b>176</b>Verkäufe</div><div class="stat"><b>1.248</b>Follower</div></div>
+<div><h2 style="margin:0">Dave & Agatha Kristy</h2><div class="stars">★★★★★</div><div class="meta">5,0 · 184 Bewertungen · 📍 Bayreuth<br>@secondly.vintage.secondhand</div></div></div>
+<div class="statgrid"><div class="stat"><b>512</b>Artikel</div><div class="stat"><b>184</b>Verkäufe</div><div class="stat"><b>1.461</b>Follower</div></div>
 <div class="row"><button class="btn ghost small" style="flex:1" onclick="go('messages')">💬 Nachrichten</button><button class="btn ghost small" style="flex:1" onclick="go('notifications')">🔔 Glocke</button><button class="btn teal small" style="flex:1" onclick="toast('🔗 Profil-Link kopiert (Mock)')">Teilen</button></div></div>
 ${sectionHead('👕 Unsere Kleiderstange','＋ Verkaufen',"go('sell')")}
 <div class="grid">${mine.slice(0,6).map(card).join('')}</div>
@@ -285,7 +298,7 @@ function vServices(){return `
 <h2>So einfach geht's</h2>
 <div class="list">
 <div class="listcard"><div class="row"><div class="avatar" style="background:var(--orange)">1</div><div><h3>🧺 Abgeben</h3><div class="meta">Kurzer Termin, wir schauen gemeinsam durch. Jedes Teil kommt mit Foto auf eine Liste — beide Seiten wissen genau, was da ist. Was sich ehrlich nicht verkaufen lässt, nimmst du direkt wieder mit.</div></div></div></div>
-<div class="listcard"><div class="row"><div class="avatar" style="background:var(--mustard);color:var(--brown)">2</div><div><h3>📸 Wir machen den Rest</h3><div class="meta">Fotos auf Secondly-Creme, ehrliche Texte mit Maßen und Mängeln, Preis aus Erfahrung (489 Teile Stange, 176 Verkäufe). Einstellen, Nachrichten beantworten, verpacken, versenden — du musst nichts tun.</div></div></div></div>
+<div class="listcard"><div class="row"><div class="avatar" style="background:var(--mustard);color:var(--brown)">2</div><div><h3>📸 Wir machen den Rest</h3><div class="meta">Fotos auf Secondly-Creme, ehrliche Texte mit Maßen und Mängeln, Preis aus Erfahrung (512 Teile Stange, 184 Verkäufe). Einstellen, Nachrichten beantworten, verpacken, versenden — du musst nichts tun.</div></div></div></div>
 <div class="listcard"><div class="row"><div class="avatar" style="background:var(--teal)">3</div><div><h3>💶 Auszahlung</h3><div class="meta">Verkauft? Du bekommst <b>65 % vom Verkaufspreis</b> mit einfacher Übersicht. Nicht verkauft nach 3 Monaten? Teile kommen zurück zu dir — nichts wird ohne dein Okay weggegeben.</div></div></div></div>
 </div>
 <h2>💶 Beispielrechnung</h2>
@@ -301,7 +314,7 @@ function vServices(){return `
 <div class="row"><button class="btn mustard small" style="flex:1" onclick="go('groups')">Gruppen ansehen</button><button class="btn ghost small" style="flex:1" onclick="go('events')">Basar-Termine</button></div></div>
 <button class="btn block teal" onclick="serviceRequest()">🧺 Jetzt unverbindlich anfragen</button>
 <p class="meta" style="text-align:center">Nicht neu. Nicht langweilig. Nicht selbst gemacht. 🌼</p>`}
-function updateSvc(v){v=+v;$('#svcLbl').textContent=v+' €';$('#svcOwner').textContent=money(v*0.65);$('#svcFee').textContent=money(v*0.35)}
+function updateSvc(v){v=Math.min(120,Math.max(10,Number.isFinite(+v)?+v:40));$('#svcLbl').textContent=v+' €';$('#svcOwner').textContent=money(v*0.65);$('#svcFee').textContent=money(v*0.35)}
 function serviceRequest(){openSheet(`<button class="close" onclick="closeSheet()">✕</button><h2>🧺 Kleiderschrank-Service anfragen</h2>
 <p class="sub">Kurz ausfüllen, wir melden uns mit einem Abgabe-Termin in deiner Nähe. <b>Mock im Prototyp</b> — es werden keine echten Daten gesendet oder gespeichert.</p>
 <div class="filters">
@@ -313,50 +326,57 @@ function serviceRequest(){openSheet(`<button class="close" onclick="closeSheet()
 </div>
 <button class="btn block" style="margin-top:14px" onclick="serviceSubmit()">Anfrage senden 🌼</button>
 <p class="meta" style="text-align:center">Unverbindlich · keine Kosten ohne Verkauf · Rückgabe jederzeit möglich</p>`)}
-function serviceSubmit(){const n=($('#svcName').value||'').trim();openSheet(`<div class="success"><div class="big">🧺🌼</div><h2>Danke${n?', '+n:''}!</h2>
+function serviceSubmit(){const n=($('#svcName').value||'').trim(),pl=($('#svcPlace')?.value||'').trim();if(n.length<2||!pl){toast('🧺 Bitte Name und Ort ausfüllen, dann melden wir uns');return}openSheet(`<div class="success"><div class="big">🧺🌼</div><h2>Danke${n?', '+esc(n):''}!</h2>
 <p class="sub">Deine Anfrage ist da (Mock). Wir melden uns mit einem Abgabe-Termin in deiner Nähe und schauen uns deine Sachen gemeinsam an.<br><br>Du bekommst <b>65 %</b> von jedem Verkauf — und musst dich um nichts kümmern.</p>
 <button class="btn block teal" onclick="closeSheet();go('groups')">👥 Bis dahin: Gruppen entdecken</button>
 <button class="btn block ghost" style="margin-top:10px" onclick="closeSheet()">Schließen</button></div>`)}
 
 function vMessages(){return `<h1>💬 Nachrichten</h1><p class="sub">Persönlich statt anonym — so wie auf dem Flohmarkt.</p>
-<div class="list chatlist">${Object.keys(chats).map(n=>{const last=chats[n][chats[n].length-1];return `<div class="listcard" onclick="openChat('${n}')"><div class="row"><div class="avatar" style="background:var(--teal)">${n[0]}</div><div style="flex:1"><h3>${n}</h3><div class="meta">${last.me?'Du: ':''}${last.t}</div></div><span>›</span></div></div>`}).join('')}</div>`}
-function openChat(name){chatWith=name;view='chat';render();window.scrollTo(0,document.body.scrollHeight)}
+<div class="list chatlist">${Object.keys(chats).map(n=>{const last=chats[n][chats[n].length-1];return `<div class="listcard" onclick="openChat('${n.replace(/'/g,"\\'")}')"><div class="row"><div class="avatar" style="background:var(--teal)">${esc(n[0])}</div><div style="flex:1"><h3>${esc(n)}</h3><div class="meta">${last.me?'Du: ':''}${esc(last.t)}</div></div><span>›</span></div></div>`}).join('')}</div>`}
+function openChat(name){name=String(name||'').trim();if(!name){toast('💬 Kein Chat ausgewählt');return}chatWith=name;if(!chats[name])chats[name]=[{me:false,t:'Hallo! Schön, dass du dich meldest 😊'}];view='chat';render();window.scrollTo(0,document.body.scrollHeight)}
 function vChat(){return `<button class="btn ghost small" onclick="go('messages')">← Alle Nachrichten</button>
-<div class="row" style="margin:14px 0"><div class="avatar" style="background:var(--teal)">${chatWith[0]}</div><div><h2 style="margin:0">${chatWith}</h2><div class="meta">🟢 Online · antwortet schnell</div></div></div>
-<div id="thread">${chats[chatWith].map(m=>`<div class="bubble ${m.me?'me':''}">${m.t}</div>`).join('')}</div>
+<div class="row" style="margin:14px 0"><div class="avatar" style="background:var(--teal)">${esc(chatWith[0])}</div><div><h2 style="margin:0">${esc(chatWith)}</h2><div class="meta">🟢 Online · antwortet schnell</div></div></div>
+<div id="thread">${chats[chatWith].map(m=>`<div class="bubble ${m.me?'me':''}">${esc(m.t)}</div>`).join('')}</div>
 <div class="chatinput"><input id="chatInput" placeholder="Nachricht schreiben …" onkeydown="if(event.key==='Enter')sendChat()"><button class="btn teal" onclick="sendChat()">Senden</button></div>`}
-function sendChat(){const v=$('#chatInput').value.trim();if(!v)return;chats[chatWith].push({me:true,t:v});render();
-setTimeout(()=>{chats[chatWith].push({me:false,t:'Klingt gut! Lass uns das so machen 😊🌼'});if(view==='chat')render()},900)}
+function sendChat(){const v=$('#chatInput').value.trim().slice(0,1000);if(!v)return;chats[chatWith].push({me:true,t:v});render();
+const target=chatWith;setTimeout(()=>{chats[target].push({me:false,t:'Klingt gut! Lass uns das so machen 😊🌼'});if(view==='chat'&&chatWith===target)render();else{msgUnread++;updateBadges()}},900)}
 
 function vNotifications(){return `<h1>🔔 Benachrichtigungen</h1><p class="sub">Favoriten, Nachrichten, Basar-Termine — alles Wichtige an einem Ort.</p>
 <button class="btn ghost small" onclick="notifs.forEach(n=>n.unread=false);render();toast('✓ Alles gelesen')">Alle als gelesen markieren</button>
 <div class="list" style="margin-top:14px">${notifs.map(n=>`<div class="listcard notif ${n.unread?'unread':''}"><div style="font-size:28px">${n.icon}</div><div><b>${n.t}</b><div class="meta">${n.s}</div></div>${n.unread?'<span class="badge" style="position:static">neu</span>':''}</div>`).join('')}</div>`}
 
-function openItem(id){currentItem=items.find(i=>i.id===id);const it=currentItem;openSheet(`
+function openItem(id){currentItem=items.find(i=>i.id===id);if(!currentItem){toast('🌼 Artikel nicht gefunden');return}buyDone=false;const it=currentItem;openSheet(`
 <button class="close" onclick="closeSheet()">✕</button>
 <div class="thumb" style="background:linear-gradient(135deg,${it.c},#fff3d6)"><span>${it.emoji}</span><button class="fav" onclick="toggleFav(${it.id},this)">${favs.has(it.id)?'❤️':'🤍'}</button></div>
 <div class="row between" style="margin-top:14px"><div class="price" style="font-size:30px">${money(it.p)}</div><span class="chip active">📍 ${it.place} · ${it.km} km</span></div>
 <h2 style="margin:6px 0">${it.t}</h2><p class="meta">Größe ${it.size} · Zustand: ${it.cond} · ${it.cat} ${it.pickup?'· 🤝 Abholung möglich':'· 📦 Versand'}</p>
 <p class="sub">${it.desc}</p>
-<div class="listcard"><div class="row"><div class="avatar" style="background:var(--orange)">${it.seller[0]}</div><div style="flex:1"><b>${it.seller}</b><div class="meta"><span class="stars">★★★★★</span> ${it.rating}</div></div><button class="btn ghost small" onclick="closeSheet();go('profile')">Profil</button></div></div>
+<div class="listcard"><div class="row"><div class="avatar" style="background:var(--orange)">${it.seller[0]}</div><div style="flex:1"><b>${it.seller}</b><div class="meta"><span class="stars">★★★★★</span> ${it.rating}</div></div><button class="btn ghost small" onclick="openSeller(${it.id})">Profil</button></div></div>
 <div class="protect" style="margin:14px 0">🛡️ <b>Käuferschutz:</b> Du zahlst sicher über Secondly. Das Geld geht erst an den Verkäufer, wenn du dein Teil hast und alles passt.</div>
 <button class="btn block" onclick="buyFlow(1)">🛒 Jetzt kaufen · ${money(it.p)}</button>
 <div class="row" style="margin-top:10px"><button class="btn mustard" style="flex:1" onclick="offerFlow()">💬 Angebot machen</button>
 <button class="btn teal" style="flex:1" onclick="closeSheet();openChat('${it.seller.includes('Dave')||it.seller.includes('Secondly')?'Mia aus Bayreuth':it.seller}')">Nachricht</button></div>`)}
-function offerFlow(){const it=currentItem;openSheet(`<button class="close" onclick="openItem(${it.id})">←</button><h2>💬 Angebot machen</h2>
+function openSeller(id){const it=items.find(i=>i.id===id);if(!it){toast('🌼 Verkäufer nicht gefunden');return}const own=it.seller.includes('Dave')||it.seller.includes('Secondly')||it.seller.includes('Agatha');
+if(own){closeSheet();go('profile');return}
+const theirs=items.filter(i=>i.seller===it.seller);
+openSheet(`<button class="close" onclick="openItem(${it.id})">←</button><div class="row"><div class="avatar" style="background:var(--teal);width:72px;height:72px;flex-basis:72px;font-size:30px">${esc(it.seller[0])}</div><div><h2 style="margin:0">${esc(it.seller)}</h2><div class="meta"><span class="stars">★★★★★</span> ${it.rating} · 📍 ${it.place}</div></div></div>
+<p class="sub">Verkäufer aus der Kommune — ehrliche Angaben, faire Preise. 🌼</p>
+<h2>Artikel von ${esc(it.seller)}</h2><div class="grid">${theirs.map(card).join('')}</div>
+<button class="btn block teal" style="margin-top:16px" onclick="closeSheet();openChat('${it.seller.replace(/'/g,"\\'")}')">💬 Nachricht schreiben</button>`)}
+function offerFlow(){const it=currentItem;if(!it){toast('🌼 Kein Artikel ausgewählt');return}openSheet(`<button class="close" onclick="openItem(${it.id})">←</button><h2>💬 Angebot machen</h2>
 <p class="sub">${it.emoji} ${it.t} · aktuell <b>${money(it.p)}</b></p>
 <label class="sub">Dein Angebot (€)<input type="number" id="offerVal" value="${Math.round(it.p*0.85)}"></label>
 <p class="meta">Fair bleiben macht Freude — der Verkäufer kann annehmen oder ein Gegenangebot machen.</p>
 <button class="btn block teal" onclick="sendOffer()">Angebot senden</button>`)}
-function sendOffer(){const v=$('#offerVal').value;closeSheet();toast(`💬 Angebot über ${v} € gesendet! Antwort kommt per Glocke 🔔`);notifs.unshift({icon:'💬',t:'Angebot gesendet',s:v+' € · gerade eben',unread:true});updateBadges()}
-function buyFlow(step){const it=currentItem;
+function sendOffer(){if(!currentItem){toast('🌼 Kein Artikel ausgewählt');return}const v=parseFloat(($('#offerVal').value||'').replace(',','.'));if(!Number.isFinite(v)||v<=0||v>10000){toast('💬 Bitte einen gültigen Betrag eingeben');return}closeSheet();toast(`💬 Angebot über ${money(v)} gesendet! Antwort kommt per Glocke 🔔`);notifs.unshift({icon:'💬',t:'Angebot gesendet',s:money(v)+' · gerade eben',unread:true});updateBadges()}
+function buyFlow(step){const it=currentItem;if(!it||![1,2,3].includes(step))return;if(step===3&&buyDone){toast('🌼 Schon gekauft — alles erledigt');return}if(step===3)buyDone=true;if(step===1&&!it.pickup)buyChoice='ship';
 if(step===1)openSheet(`<button class="close" onclick="openItem(${it.id})">←</button><h2>🛒 Kaufen</h2><div class="steps"><div class="stepdot on"></div><div class="stepdot"></div><div class="stepdot"></div></div>
 <p class="sub"><b>${it.emoji} ${it.t}</b> · ${money(it.p)}</p><h3>Wie möchtest du es bekommen?</h3>
-<button class="choice ${buyChoice==='pickup'?'sel':''}" onclick="buyChoice='pickup';buyFlow(1)">🤝 <b>Abholung in ${it.place}</b><br><span class="meta">Kostenlos · persönlich kennenlernen · ${it.km} km entfernt</span></button>
+${it.pickup?`<button class="choice ${buyChoice==='pickup'?'sel':''}" onclick="buyChoice='pickup';buyFlow(1)">🤝 <b>Abholung in ${it.place}</b><br><span class="meta">Kostenlos · persönlich kennenlernen · ${it.km} km entfernt</span></button>`:`<div class="protect">📦 Dieser Verkäufer bietet nur Versand an.</div>`}
 <button class="choice ${buyChoice==='ship'?'sel':''}" onclick="buyChoice='ship';buyFlow(1)">📦 <b>Versand nach Hause</b><br><span class="meta">+ 3,99 € · versichert · 2–4 Tage</span></button>
 <div class="protect">🛡️ <b>Käuferschutz inklusive:</b> Geld wird sicher verwahrt, bis du bestätigst, dass alles passt.</div>
 <button class="btn block" style="margin-top:14px" onclick="buyFlow(2)">Weiter zum Bezahlen →</button>`);
-if(step===2){const ship=buyChoice==='ship'?3.99:0,fee=+(it.p*0.05+0.7).toFixed(2),total=it.p+ship+fee;
+if(step===2){const ship=buyChoice==='ship'?3.99:0,fee=+(it.p*0.05+0.5).toFixed(2),total=it.p+ship+fee;
 openSheet(`<button class="close" onclick="buyFlow(1)">←</button><h2>💳 Bezahlen (Mock)</h2><div class="steps"><div class="stepdot on"></div><div class="stepdot on"></div><div class="stepdot"></div></div>
 <div class="filters"><label>Kartennummer<input type="text" value="4242 4242 4242 4242"></label>
 <div class="frow"><label>Gültig bis<input type="text" value="12/28"></label><label>CVC<input type="text" value="123"></label></div></div>
@@ -365,11 +385,11 @@ openSheet(`<button class="close" onclick="buyFlow(1)">←</button><h2>💳 Bezah
 <button class="btn block teal" style="margin-top:14px" onclick="buyFlow(3)">🔒 ${money(total)} sicher bezahlen</button>`)}
 if(step===3)openSheet(`<div class="success"><div class="big">🌼🎉</div><h2>Geschafft, Dave!</h2>
 <p class="sub"><b>${it.t}</b> gehört bald dir.<br>${buyChoice==='pickup'?'🤝 Schreib dem Verkäufer, wann du abholst.':'📦 Der Verkäufer packt es liebevoll ein.'}<br>Bestellnr. SEC-2026-0042 · Käuferschutz aktiv 🛡️</p>
-<button class="btn block teal" onclick="closeSheet();openChat('Mia aus Bayreuth')">💬 Verkäufer schreiben</button>
+<button class="btn block teal" onclick="closeSheet();openChat('${(it.seller.includes('Dave')||it.seller.includes('Secondly'))?'Mia aus Bayreuth':it.seller.replace(/'/g,"\\'")}')">💬 Verkäufer schreiben</button>
 <button class="btn block ghost" style="margin-top:10px" onclick="closeSheet();go('home')">Weiter stöbern</button></div>`)}
 function openSheet(html){$('#sheet').innerHTML=html;$('#overlay').classList.add('open')}
 function closeSheet(){$('#overlay').classList.remove('open')}
-function updateBadges(){$('#notifBadge').textContent=notifs.filter(n=>n.unread).length;$('#notifBadge').style.display=notifs.some(n=>n.unread)?'grid':'none'}
+function updateBadges(){$('#notifBadge').textContent=notifs.filter(n=>n.unread).length;$('#notifBadge').style.display=notifs.some(n=>n.unread)?'grid':'none';const mb=$('#msgBadge');if(mb){mb.textContent=msgUnread;mb.style.display=msgUnread?'grid':'none'}}
 const views={home:vHome,discover:vDiscover,groups:vGroups,events:vEvents,shops:vShops,services:vServices,sell:vSell,profile:vProfile,messages:vMessages,chat:vChat,notifications:vNotifications};
 function render(){
 $('#pills').innerHTML=pillItems.map(([v,l])=>`<button class="pill ${view===v?'active':''}" onclick="go('${v}')">${l}</button>`).join('');
@@ -377,6 +397,7 @@ $('#bottomnav').innerHTML=navItems.map(([v,i,l])=>`<button class="navbtn ${v==='
 $('#main').innerHTML=`<section class="view active">${views[view]()}</section>`;updateBadges();
 }
 const start=(location.hash||'#home').slice(1);if(views[start])view=start;
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(views[v]&&v!==view){view=v;render()}});
 render();
 </script></body></html>
