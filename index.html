@@ -93,6 +93,51 @@ input[type=range]{width:100%;accent-color:var(--orange);height:36px}
 .datebox{width:64px;flex:0 0 64px;text-align:center;background:#fff0dc;border-radius:16px;padding:10px 4px;color:var(--orange);font-weight:950}.datebox b{font-size:24px;display:block}
 .progress{height:10px;background:#ead9bd;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--teal)}
 .kicker{font-size:12px;font-weight:950;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+
+/* Smartphone-Fit 2027-01-01 */
+html,body{max-width:100%;overflow-x:hidden}
+body{-webkit-text-size-adjust:100%}
+img{max-width:100%}
+.app{min-height:100dvh;width:100%}
+main{min-width:0}
+.row{min-width:0}.row>*{min-width:0}
+.listcard,.card,.hero,.banner,.filters,.sheet{overflow-wrap:break-word}
+.btn{white-space:normal;max-width:100%}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{min-width:0}
+.sheet{max-height:92dvh;padding-bottom:calc(28px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.sheet .thumb{height:min(260px,38dvh)}
+.chatinput{bottom:calc(84px + env(safe-area-inset-bottom));z-index:20}
+.chatinput input{min-width:0}
+.toast{width:max-content;max-width:calc(100vw - 32px)}
+.navbtn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.searchbar .btn{flex:0 0 auto}
+@media(max-width:520px){
+ main{padding:14px 12px}
+ .hrow{padding:8px 12px 4px;gap:8px}
+ .logo{height:46px;max-width:132px}
+ .iconbtn{width:44px;height:44px;flex:0 0 44px}
+ .pills{padding:8px 12px 10px}
+ h1{font-size:27px}h2{font-size:21px}
+ .hero{padding:16px}
+ .grid{gap:10px}.thumb{height:132px;font-size:56px}.cardbody{padding:10px}
+ .listcard{padding:14px}
+ .avatar{width:50px;height:50px;flex-basis:50px}
+ .datebox{width:56px;flex-basis:56px}
+ .stat{padding:10px 6px}.stat b{font-size:19px}
+ .sheet{border-radius:24px 24px 0 0;padding:18px 14px calc(24px + env(safe-area-inset-bottom))}
+ .photo{height:200px}
+}
+@media(max-width:380px){
+ .frow{grid-template-columns:1fr}
+ .grid{gap:8px}.thumb{height:118px;font-size:50px}
+ .price{font-size:18px}.title{font-size:14px}
+ .searchbar{gap:6px}.searchbar .btn{padding:12px}
+ .btn{padding:13px 14px}
+ .statgrid{gap:6px}.stat{font-size:12px}.stat b{font-size:17px}
+ .bubble{max-width:90%}
+ .navbtn{font-size:11px}.navbtn span{font-size:21px}
+}
 </style></head>
 <body><div class="app">
 <div class="rainbow"></div>
